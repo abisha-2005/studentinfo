@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Student Information System</title>
+
+<style>
+
+/* =========================
+   COLOR THEORY VARIABLES
+   ========================= */
+:root{
+  --bg:#0F172A;
+  --section:#1E293B;
+  --card:#273549;
+
+  --primary:#2563EB;
+  --primary-hover:#1D4ED8;
+  --accent:#14B8A6;
+
+  --text:#F8FAFC;
+  --text-light:#CBD5E1;
+  --border:#CBD5E1;
+}
+
+/* =========================
+   GLOBAL
+   ========================= */
+*{
+  box-sizing:border-box;
+  font-family: Arial, Helvetica, sans-serif;
+  margin:0;
+  padding:0;
+}
+
+body{
+  background:var(--bg);
+  color:var(--text);
+  height:100vh;
+}
+
+
+/* =========================
+   LOGIN PAGE
+   ========================= */
+.login-page{
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+.card{
+  background:var(--section);
+  padding:40px;
+  border-radius:12px;
+  width:360px;
+  box-shadow:0 10px 30px rgba(0,0,0,0.4);
+}
+
+.card h2{
+  text-align:center;
+  margin-bottom:25px;
+}
+
+.form-group{
+  margin-bottom:15px;
+}
+
+label{
+  font-size:14px;
+  color:var(--text-light);
+}
+
+input{
+  width:100%;
+  padding:10px;
+  margin-top:5px;
+  border-radius:6px;
+  border:1px solid var(--border);
+}
+
+.buttons{
+  display:flex;
+  justify-content:space-between;
+  margin-top:20px;
+}
+
+button{
+  width:48%;
+  padding:10px;
+  border:none;
+  border-radius:20px;
+  color:white;
+  cursor:pointer;
+}
+
+.submit{
+  background:var(--primary);
+}
+
+.submit:hover{
+  background:var(--primary-hover);
+}
+
+.reset{
+  background:#64748B;
+}
+
+
+/* =========================
+   DASHBOARD PAGE
+   ========================= */
+.dashboard-page{
+  display:none;
+}
+
+/* header */
+.header{
+  text-align:center;
+  padding:25px;
+  background:linear-gradient(90deg,#0F172A,#1E293B);
+}
+
+/* section background */
+.dashboard{
+  background:var(--section);
+  width:80%;
+  margin:40px auto;
+  padding:40px;
+  border-radius:12px;
+
+  display:grid;
+  grid-template-columns: repeat(2,1fr);
+  gap:25px;
+}
+
+/* cards */
+.tile{
+  background:var(--card);
+  padding:20px;
+  border-radius:10px;
+  cursor:pointer;
+
+  display:flex;
+  align-items:center;
+
+  font-weight:600;
+
+  transition:0.25s;
+}
+
+.tile:hover{
+  background:#334155;
+  transform:translateY(-4px);
+}
+
+/* number badge */
+.badge{
+  background:var(--accent);
+  padding:6px 10px;
+  border-radius:6px;
+  margin-right:12px;
+  font-size:13px;
+}
+
+/* logout */
+.logout{
+  text-align:center;
+  margin-top:20px;
+}
+
+.logout button{
+  width:150px;
+  background:#EF4444;
+}
+
+/* responsive */
+@media(max-width:768px){
+  .dashboard{
+    grid-template-columns:1fr;
+    width:95%;
+  }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- ================= LOGIN PAGE ================= -->
+<div class="login-page" id="loginPage">
+
+  <div class="card">
+    <h2>Student Login</h2>
+
+    <div class="form-group">
+      <label>Batch Number</label>
+      <input type="text" id="batch">
+    </div>
+
+    <div class="form-group">
+      <label>Password</label>
+      <input type="password" id="password">
+    </div>
+
+    <div class="buttons">
+      <button class="submit" onclick="login()">Submit</button>
+      <button class="reset" onclick="clearForm()">Reset</button>
+    </div>
+  </div>
+
+</div>
+
+
+
+<!-- ================= DASHBOARD PAGE ================= -->
+<div class="dashboard-page" id="dashboardPage">
+
+  <div class="header">
+    <h2>Student Information System</h2>
+    <p>Welcome Student</p>
+  </div>
+
+  <section class="dashboard">
+
+    <div class="tile"><span class="badge">01</span> Update Contact Details</div>
+    <div class="tile"><span class="badge">02</span> Cumulative Mark</div>
+    <div class="tile"><span class="badge">03</span> Attendance Report</div>
+    <div class="tile"><span class="badge">04</span> Academic Marks</div>
+    <div class="tile"><span class="badge">05</span> Internal Marks</div>
+    <div class="tile"><span class="badge">06</span> Personal Information</div>
+
+  </section>
+
+  <div class="logout">
+    <button onclick="logout()">Logout</button>
+  </div>
+
+</div>
+
+
+
+<!-- ================= JAVASCRIPT ================= -->
+<script>
+
+function login(){
+  const batch = document.getElementById("batch").value;
+  const pass = document.getElementById("password").value;
+
+  if(batch && pass){
+    document.getElementById("loginPage").style.display = "none";
+    document.getElementById("dashboardPage").style.display = "block";
+  }
+  else{
+    alert("Enter batch number and password");
+  }
+}
+
+function clearForm(){
+  document.getElementById("batch").value="";
+  document.getElementById("password").value="";
+}
+
+function logout(){
+  document.getElementById("dashboardPage").style.display="none";
+  document.getElementById("loginPage").style.display="flex";
+}
+
+</script>
+
+</body>
+</html>
